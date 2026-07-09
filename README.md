@@ -1,31 +1,32 @@
-# Analisi del dataset Mussels
+# Analysis of the Mussels Dataset
 
-## Introduzione
-Questa repository contiene il progetto di analisi statistica del dataset `Mussels`. Il dataset origina dallo studio *Distribution of freshwater mussels: coastal rivers as biogeographic islands* (1974) a cura di J.J. Sepkoski, Jr. e Michael A. Rex. Lo scopo principale dello studio è valutare e individuare quali fattori influenzano la distribuzione e il numero di specie di cozze di acqua dolce in 44 fiumi della costa orientale degli Stati Uniti, situati tra la baia di St. Lawrence e lo stato dell'Alabama.
+This repository contains the statistical analysis of the `Mussels` dataset, based on the study *Distribution of freshwater mussels: coastal rivers as biogeographic islands* (1974) by J.J. Sepkoski, Jr. and Michael A. Rex.
 
-Le variabili incluse nel dataset e analizzate nello studio sono:
-* `Species`: numero totale di specie di cozze presenti nel fiume osservato.
-* `Area` / `ln(Area)`: area di drenaggio del fiume misurata in miglia quadrate e il suo logaritmo naturale.
-* `Stepping Stones to AC`: distanza stimata in termini di prossimità ("saltelli") dal sistema fluviale Alabama-Coosa.
-* `Stepping Stones to AP`: distanza dal fiume Apalachicola.
-* `Stepping Stones to SV`: distanza dal fiume Savannah.
-* `Stepping Stones to SL`: distanza dal fiume St. Lawrence.
-* `Nitrate`: concentrazione di nitrati ($NO_3$) nelle acque dei fiumi, misurata in parti per milione.
-* `Solid Residue`: concentrazione di residuo fisso (sali minerali e oligoelementi) nelle acque.
-* `Hydronium`: concentrazione di ioni idronio nell'acqua, un fattore fondamentale strettamente correlato al pH.
+## Overview
+The primary objective of this study is to evaluate the factors influencing the distribution and species richness of freshwater mussels across 44 rivers along the eastern coast of the United States (ranging from the St. Lawrence Bay to Alabama).
 
-## Modelli e Risultati
-Per comprendere le relazioni tra le variabili e stimare il numero di specie di cozze, sono stati valutati e adattati due modelli: un modello lineare multiplo e un modello lineare generalizzato di Poisson. 
+## Dataset Variables
+The dataset includes the following variables:
+* `Species`: Total number of mussel species per river.
+* `Area` / `ln(Area)`: Drainage area in square miles and its natural logarithm.
+* `Stepping Stones to AC/AP/SV/SL`: Distance metrics from major river systems (Alabama-Coosa, Apalachicola, Savannah, St. Lawrence).
+* `Nitrate`: Concentration of nitrates ($NO_3$) in ppm.
+* `Solid Residue`: Concentration of solid residue (minerals and trace elements).
+* `Hydronium`: Concentration of hydronium ions, a key proxy for pH levels.
 
-Il modello di Poisson con funzione di legame canonica si è dimostrato il più appropriato per descrivere i dati, presentando l'indice di bontà di adattamento (AIC) migliore. Le variabili esplicative risultate statisticamente significative per il modello finale includono: il logaritmo dell'area del fiume, la prossimità al fiume Apalachicola, la concentrazione di residuo fisso e i livelli di ioni idronio. I risultati ecologici suggeriscono che una minore concentrazione di ioni idronio e di residuo fisso, unitamente a una maggior vicinanza al fiume Apalachicola, favoriscono sensibilmente l'aumento della biodiversità di queste specie.
+## Statistical Modeling and Findings
+To estimate species richness, we compared a Multiple Linear Regression model with a Generalized Linear Model (GLM) using a Poisson distribution.
 
-## Contenuto della Repository
-All'interno di questa cartella sono presenti i seguenti file:
-* `relazione.pdf`: il documento finale completo di analisi esplorative univariate e bivariate, validazione teorica dei modelli statistici e interpretazione formale dei risultati.
-* `report.Rmd`: il codice sorgente in formato R Markdown utilizzato per effettuare l'importazione dei dati, le visualizzazioni grafiche (violin plot, curve LOESS) e la stima dei modelli con il software R.
-* `mussels2.txt`: il file di testo contenente il dataset originale utilizzato per le elaborazioni.
+- **Best Fit:** The Poisson model with the canonical link function provided the best performance based on the Akaike Information Criterion (AIC).
+- **Key Determinants:** Significant predictors include the log-transformed drainage area, proximity to the Apalachicola River, solid residue concentration, and hydronium levels.
+- **Ecological Insights:** Results indicate that lower concentrations of hydronium and solid residue, combined with greater proximity to the Apalachicola river, significantly favor higher mussel biodiversity.
 
-## Autori
-Progetto accademico realizzato per il Corso di Laurea in Statistica per le Tecnologie e le Scienze presso l'Università degli Studi di Padova.
+## Repository Contents
+* `relazione.pdf`: Final report detailing exploratory data analysis, theoretical model validation, and interpretation of results.
+* `report.Rmd`: R Markdown source code used for data ingestion, advanced visualizations (violin plots, LOESS curves), and model estimation.
+
+## Authors
+Academic project for the Bachelor’s Degree in *Statistics for Technologies and Sciences* at the University of Padua.
+
 * Leonardo Perin
 * Stefano Terrone
